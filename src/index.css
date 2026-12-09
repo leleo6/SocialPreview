@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #eceef1;
+  color: #000;
+}
+
+body.dk {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+button {
+  cursor: pointer;
+}
+
+#app {
+  --bg: #fff;
+  --fg: #000;
+  --mut: #737373;
+  --line: #dbdbdb;
+  --btn: #efefef;
+  --link: #00376b;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body.dk #app {
+  --bg: #000;
+  --fg: #f5f5f5;
+  --mut: #a8a8a8;
+  --line: #363636;
+  --btn: #262626;
+  --link: #e0f1ff;
+}
+
+body.dk #app .box {
+  background: #262626;
+  --btn: #363636;
+  --line: #555;
+}
+
+[contenteditable]:hover,
+[contenteditable]:focus {
+  background: var(--btn);
+  border-radius: 4px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.cell.drag {
+  opacity: 0.4;
+}
+
+.cell.over {
+  outline: 3px solid #0095f6;
+  outline-offset: -3px;
+}
+
+.bars i.now {
+  background: linear-gradient(#fff, #fff) no-repeat #fff5;
+  animation: story-progress 5s linear forwards;
+}
+
+@keyframes story-progress {
+  from {
+    background-size: 0 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0.7;
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+}
+
+.anim-slide-in-right {
+  animation: slide-in-right 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-slide-in-left {
+  animation: slide-in-left 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-slide-out-left {
+  animation: slide-out-left 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-slide-out-right {
+  animation: slide-out-right 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

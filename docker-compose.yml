@@ -1,0 +1,8 @@
+services:
+  instapreview:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-8088}:80"
+    restart: unless-stopped
