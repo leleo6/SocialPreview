@@ -20,7 +20,7 @@ export function BottomNav({ avatar, editable, isPc, onNewPost }) {
       }
       style={{ borderColor: 'var(--line)' }}
     >
-      <b className={isPc ? 'block text-[20px] px-3 pb-5' : 'hidden'}>InstaPreview</b>
+      <b className={isPc ? 'block text-[20px] px-3 pb-5' : 'hidden'}>SocialPreview</b>
 
       {items.map(({ icon: Icon, label, action }) => (
         <button

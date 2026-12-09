@@ -1,4 +1,4 @@
-# InstaPreview
+# SocialPreview
 
 Simulador modular de perfil de Instagram construido con **React**, **Tailwind CSS** y **Vite**, diseñado para previsualizar el feed antes de publicar, gestionar múltiples perfiles en un carrusel circular, enfocar la vista en pantalla completa y exportar perfiles autocontenidos a un único archivo `.html`.
 

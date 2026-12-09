@@ -1,5 +1,5 @@
 services:
-  instapreview:
+  socialpreview:
     build:
       context: .
       dockerfile: Dockerfile

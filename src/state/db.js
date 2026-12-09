@@ -10,7 +10,7 @@ function req(r) {
 }
 
 /**
- * Opens the IndexedDB database for InstaPreview.
+ * Opens the IndexedDB database for SocialPreview.
  * @returns {Promise<IDBDatabase>}
  */
 export function openDb() {

@@ -143,7 +143,7 @@ function render() {
     '<div class="tabs"><button data-a="tab" data-id="0" class="' + (tab === 0 ? 'on' : '') + '">' + SVG.grid + '</button><button data-a="tab" data-id="1" class="' + (tab === 1 ? 'on' : '') + '">' + SVG.tag + '</button></div>' +
     (tab ? '<div class="empty">Aún no hay fotos en las que te hayan etiquetado.</div>' : grid) +
     '</main></div>' +
-    '<nav><b>InstaPreview</b><button>' + SVG.home + '<span>Inicio</span></button><button>' + SVG.search + '<span>Buscar</span></button><button>' + SVG.heart(false) + '<span>Notificaciones</span></button><button><img src="' + P.avatar + '" alt=""><span>Perfil</span></button></nav>';
+    '<nav><b>SocialPreview</b><button>' + SVG.home + '<span>Inicio</span></button><button>' + SVG.search + '<span>Buscar</span></button><button>' + SVG.heart(false) + '<span>Notificaciones</span></button><button><img src="' + P.avatar + '" alt=""><span>Perfil</span></button></nav>';
   $('#scroll').scrollTop = y;
 }
 
@@ -212,7 +212,7 @@ render();
  * @returns {string}
  */
 export function generateProfileHtml(profile) {
-  const title = `${esc(profile.name)} (@${esc(profile.user)}) · InstaPreview`;
+  const title = `${esc(profile.name)} (@${esc(profile.user)}) · SocialPreview`;
   return `<!doctype html>
 <html lang="es">
 <head>
