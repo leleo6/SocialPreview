@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronLeft, Ellipsis, Menu } from 'lucide-react';
 import { crop } from '../media/canvas.js';
 import { plus1 } from '../utils/format.js';
@@ -9,6 +9,7 @@ import { EditableField } from './EditableField.jsx';
  */
 export function ProfileHeader({ profile, updateProfile, toast }) {
   const fileRef = useRef(null);
+  const [activeEmptyKey, setActiveEmptyKey] = useState(null);
   const ed = !profile.visit;
   const pc = profile.mode === 'pc';
 
@@ -60,30 +61,102 @@ export function ProfileHeader({ profile, updateProfile, toast }) {
     </div>
   );
 
+  const hasText = (val) => Boolean(String(val || '').trim());
+  const showRow = (key) => hasText(profile[key]) || (ed && activeEmptyKey === key);
+
+  const emptyFieldChips = [
+    { key: 'name', label: '+ Nombre' },
+    { key: 'cat', label: '+ Categoría' },
+    { key: 'bio', label: '+ Biografía' },
+    { key: 'link', label: '+ Enlace' },
+    { key: 'music', label: '+ Música' },
+  ].filter((item) => !hasText(profile[item.key]) && activeEmptyKey !== item.key);
+
+  const activateField = (key) => {
+    setActiveEmptyKey(key);
+    requestAnimationFrame(() => {
+      document.querySelector(`[data-k="${key}"]`)?.focus();
+    });
+  };
+
+  const handleFieldBlur = (key) => () => {
+    if (!hasText(profile[key])) {
+      updateProfile({ [key]: '' });
+    }
+    setActiveEmptyKey((prev) => (prev === key ? null : prev));
+  };
+
   const bio = (
-    <div className={pc ? 'p-0' : 'px-4 py-1'}>
-      <b>
-        <EditableField fieldKey="name" value={profile.name} editable={ed} onChange={handleField('name')} />
-      </b>
-      <br />
-      <span style={{ color: 'var(--mut)' }}>
-        <EditableField fieldKey="cat" value={profile.cat} editable={ed} onChange={handleField('cat')} />
-      </span>
-      <br />
-      <EditableField
-        fieldKey="bio"
-        as="div"
-        multiline
-        value={profile.bio}
-        editable={ed}
-        onChange={handleField('bio')}
-      />
-      <br />
-      <span style={{ color: 'var(--link)' }}>
-        🔗 <EditableField fieldKey="link" value={profile.link} editable={ed} onChange={handleField('link')} />
-      </span>
-      <br />
-      <EditableField fieldKey="music" value={profile.music} editable={ed} onChange={handleField('music')} />
+    <div className={`flex flex-col items-start ${pc ? 'p-0' : 'px-4 py-1'}`}>
+      {showRow('name') && (
+        <b>
+          <EditableField
+            fieldKey="name"
+            value={profile.name}
+            editable={ed}
+            onChange={handleField('name')}
+            onBlur={handleFieldBlur('name')}
+          />
+        </b>
+      )}
+      {showRow('cat') && (
+        <span style={{ color: 'var(--mut)' }}>
+          <EditableField
+            fieldKey="cat"
+            value={profile.cat}
+            editable={ed}
+            onChange={handleField('cat')}
+            onBlur={handleFieldBlur('cat')}
+          />
+        </span>
+      )}
+      {showRow('bio') && (
+        <EditableField
+          fieldKey="bio"
+          as="div"
+          multiline
+          value={profile.bio}
+          editable={ed}
+          onChange={handleField('bio')}
+          onBlur={handleFieldBlur('bio')}
+        />
+      )}
+      {showRow('link') && (
+        <span style={{ color: 'var(--link)' }}>
+          🔗{' '}
+          <EditableField
+            fieldKey="link"
+            value={profile.link}
+            editable={ed}
+            onChange={handleField('link')}
+            onBlur={handleFieldBlur('link')}
+          />
+        </span>
+      )}
+      {showRow('music') && (
+        <EditableField
+          fieldKey="music"
+          value={profile.music}
+          editable={ed}
+          onChange={handleField('music')}
+          onBlur={handleFieldBlur('music')}
+        />
+      )}
+      {ed && emptyFieldChips.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 pt-1.5">
+          {emptyFieldChips.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => activateField(item.key)}
+              className="text-[11px] font-semibold px-2 py-0.5 rounded-full opacity-75 hover:opacity-100 transition-opacity"
+              style={{ background: 'var(--btn)' }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 

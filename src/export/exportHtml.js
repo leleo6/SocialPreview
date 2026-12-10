@@ -127,7 +127,13 @@ function render() {
   fit();
   const followers = P.followed ? plus1(P.followers) : P.followers;
   const stats = '<div class="stats"><div><b>' + P.posts.length + '</b> publicaciones</div><div><b>' + esc(followers) + '</b> seguidores</div><div><b>' + esc(P.following) + '</b> seguidos</div></div>';
-  const bio = '<div class="bio"><b>' + esc(P.name) + '</b><br><span style="color:var(--mut)">' + esc(P.cat) + '</span><br><div class="bio-text">' + esc(P.bio) + '</div><span style="color:var(--link)">🔗 ' + esc(P.link) + '</span><br>' + esc(P.music) + '</div>';
+  const bio = '<div class="bio">' +
+    (P.name.trim() ? '<div><b>' + esc(P.name) + '</b></div>' : '') +
+    (P.cat.trim() ? '<div style="color:var(--mut)">' + esc(P.cat) + '</div>' : '') +
+    (P.bio.trim() ? '<div class="bio-text">' + esc(P.bio) + '</div>' : '') +
+    (P.link.trim() ? '<div style="color:var(--link)">🔗 ' + esc(P.link) + '</div>' : '') +
+    (P.music.trim() ? '<div>' + esc(P.music) + '</div>' : '') +
+    '</div>';
   const btns = '<div class="row"><button class="btn" data-a="follow" style="' + (P.followed ? '' : 'background:#0095f6;color:#fff') + '">' + (P.followed ? 'Siguiendo' : 'Seguir') + '</button><button class="btn" type="button">Mensaje</button></div>';
   const av = '<div class="ring"><img src="' + P.avatar + '" alt="Foto de perfil"></div>';
   const hls = P.hl.map(h => '<button class="hl" data-a="story" data-id="' + h.id + '"><div class="circle"><img src="' + h.cover + '" alt=""></div>' + esc(h.title) + '</button>').join('');
